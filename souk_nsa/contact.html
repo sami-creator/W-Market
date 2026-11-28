@@ -11,16 +11,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>تواصلي معنا — سوق نسا</title>
 <link rel="stylesheet" href="css/main.css?v=1.2.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"تواصلي معنا — سوق نسا","url":"https://souknsa.com/contact.html","inLanguage":"ar","mainEntity":{"@type":"Organization","name":"سوق نسا","url":"https://souknsa.com/","contactPoint":{"@type":"ContactPoint","contactType":"customer support","telephone":"+213659088226","availableLanguage":["ar","fr"],"areaServed":"DZ"}}}</script>
 </head>
 <body data-page="static">
 <main class="container prose">
   <h1 class="page-title">تواصلي معنا</h1>
 
   <p>فريق الدعم متاح للإجابة على استفساراتك، مساعدتك في حسابك، أو استقبال اقتراحاتك. اختاري الوسيلة المناسبة لك:</p>
-
-  <div class="contact-links" id="contact-buttons">
-    <!-- تُبنى الأزرار بواسطة JavaScript -->
+  
+    <div class="contact-links" id="contact-buttons">
+    <a class="btn btn--primary contact-link contact-link--whatsapp" href="https://wa.me/%2B213659088226" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="btn btn--ghost contact-link contact-link--telegram" href="https://t.me/souknsa_support" target="_blank" rel="noopener noreferrer">Telegram</a>
   </div>
+
+  <!--<div class="contact-links" id="contact-buttons">
+     تُبنى الأزرار بواسطة JavaScript 
+  </div>!-->
 
   <h2>أوقات الدعم</h2>
   <p>نرد عادةً خلال 24 ساعة، من الأحد إلى الخميس.</p>
@@ -66,7 +72,8 @@
   const wa = C.SUPPORT.WHATSAPP ? 'https://wa.me/' + encodeURIComponent(C.SUPPORT.WHATSAPP) : null;
   const tg = C.SUPPORT.TELEGRAM ? 'https://t.me/' + encodeURIComponent(C.SUPPORT.TELEGRAM) : null;
   const wrap = document.getElementById('contact-buttons');
-  if (!wrap) return;
+    if (!wrap) return;
+    wrap.replaceChildren();
   if (wa) {
     const a = document.createElement('a');
     a.href = wa;

@@ -74,6 +74,13 @@
     card.addEventListener('touchend',   () => { clearTimeout(pressTimer); }, { passive: true });
     card.addEventListener('touchcancel',() => { clearTimeout(pressTimer); }, { passive: true });
   }
+  
+    function slugify(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function adHref(ad) {
+    const s = Categories.sub(ad.category_id, ad.subcategory_id), m = Categories.main(ad.category_id), w = ad.wilaya_id ? Geo.wilaya(ad.wilaya_id) : null;
+    const base = [slugify((s && s.fr) || (m && m.fr) || 'annonce'), slugify(w && w.fr)].filter(Boolean).join('-').slice(0, 70).replace(/-+$/, '');
+    return '/ad/' + base + '-' + String(ad.id).slice(0, 8);
+  }
 
   const Cards = {
     // pos: ترتيب البطاقة في أول عرض للقائمة (0 = الأولى)؛ undefined = بطاقة عادية (تحميل كسول)
@@ -111,7 +118,7 @@
       heartBtn.addEventListener('click', e => { e.stopPropagation(); if (window.Likes) Likes.toggle(ad, heartBtn); });
 
       card.append(wrap,
-        el('h3', { text: ad.title }), seller,
+        el('h3', {}, [el('a', { href: adHref(ad), text: ad.title })]), seller,
         wil ? el('div', { class: 'loc' }, [el('img', { src: 'assets/images/map-pin.svg', alt: '', style: 'width:14px;height:14px;vertical-align:middle;margin-left:3px' }), ' ' + Geo.label(wil) + (near ? ' · ' + t('card.near') : '')]) : el('span'),
         el('div', { class: 'nego-tag' + (ad.negotiable ? '' : ' fixed'), text: ad.negotiable ? t('ad.negotiable') : t('ad.fixed_price') }),
         priceEl,
@@ -119,9 +126,10 @@
         el('div', { class: 'date', text: String(ad.created_at || '').slice(0, 10) })
       );
       if (sold) wrap.append(el('div', { class: 'sold-ribbon', text: t('ad.sold') }));
-      card.addEventListener('click', () => {
+            card.addEventListener('click', e => {
+        e.preventDefault();
         if (window.Tracking) Tracking.click(ad);
-        Utils.go(window.CONFIG.ROUTES.AD, { id: ad.id });
+        location.href = adHref(ad);
       });
       if (window.Likes && Likes.has(ad.id)) heartBtn.classList.add('liked');
       return card;
