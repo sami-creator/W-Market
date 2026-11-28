@@ -36,16 +36,16 @@ Allow: /landing/
 
 # AI / LLM Crawlers
 User-agent: GPTBot
-Allow: /
+Disallow: /admin.html
 
 User-agent: ClaudeBot
 Allow: /
 
 User-agent: PerplexityBot
-Allow: /
+Disallow: /admin.html
 
 User-agent: anthropic-ai
-Allow: /
+Disallow: /admin.html
 
 User-agent: cohere-ai
-Allow: /
+Disallow: /admin.html

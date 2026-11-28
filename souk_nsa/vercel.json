@@ -94,7 +94,7 @@
   "rewrites": [
     {
       "source": "/ad-details.html",
-      "destination": "https://hbwkrpekqiouyeopgvpa.supabase.co/functions/v1/ad-meta"
+      "destination": "/api/ad"
     },
     {
       "source": "/sitemap-ads.xml",
