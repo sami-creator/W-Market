@@ -42,7 +42,7 @@
       const imageUrl    = (ad.images && ad.images[0])
         ? ('https://ik.imagekit.io/6injqmphyw/tr:w-1200,h-630,fo-auto/' + ad.images[0])
         : DEFAULT_IMAGE;
-      const pageUrl     = SITE_URL + '/ad-details.html?id=' + ad.id;
+      const pageUrl     = window.__AD_URL__ || (SITE_URL + '/ad-details.html?id=' + ad.id);
       const price       = ad.price ? String(ad.price) + ' دج' : '';
       const imageAlt    = (ad.title || 'إعلان') + ' — سوق نسا';
 

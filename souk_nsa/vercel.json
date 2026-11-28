@@ -78,12 +78,7 @@
       ]
     }
   ],
-  "redirects": [
-    {
-      "source": "/ad/:id",
-      "destination": "/ad-details.html?id=:id",
-      "permanent": true
-    },
+    "redirects": [
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "www.souknsa.com" }],
@@ -97,8 +92,12 @@
       "destination": "/api/ad"
     },
     {
+      "source": "/ad/:slug",
+      "destination": "/api/ad?slug=:slug"
+    },
+    {
       "source": "/sitemap-ads.xml",
-      "destination": "https://hbwkrpekqiouyeopgvpa.supabase.co/functions/v1/sitemap-ads"
+      "destination": "/api/sitemap-ads"
     }
   ]
 }

@@ -76,7 +76,7 @@
   }
 
   function shareMenu(ad) {
-    const url = location.origin + location.pathname.replace(/[^/]*$/, '') + R.AD + '?id=' + ad.id;
+    const url = window.__AD_URL__ || (location.origin + '/' + R.AD + '?id=' + ad.id);
     const ov = el('div', { class: 'modal-overlay' }), box = el('div', { class: 'modal' });
     const copy = async () => {
       try { await navigator.clipboard.writeText(url); } catch { const i = el('input', { value: url }); document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); }
@@ -214,7 +214,7 @@
 
   App.pages['ad-details'] = async function () {
     await App.boot();
-    const id = Utils.qs('id');
+    const id = window.__AD_ID__ || Utils.qs('id');
     if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return Utils.go(R.HOME);
     await Promise.all([Categories.load(), Geo.load()]);
     const info = $('#info');

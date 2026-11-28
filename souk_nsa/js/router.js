@@ -3,10 +3,11 @@
   'use strict';
   const R = window.CONFIG.ROUTES, K = window.CONFIG.STORAGE_KEYS;
 
-  function currentRoute() {
+    function currentRoute() {
+    if (location.pathname.indexOf('/ad/') === 0) return R.AD;
     const p = location.pathname.split('/').pop();
     return p ? (p.endsWith('.html') ? p : p + '.html') : R.HOME;
-  }
+    }
 
   const Router = {
     current: currentRoute,
@@ -40,7 +41,7 @@
     // يحفظ الصفحة التي كان المستخدم ينوي زيارتها ثم يذهب لتسجيل الدخول
     toLogin() {
       const here = currentRoute();
-      if (here !== R.AUTH && here !== R.COMPLETE) localStorage.setItem(K.RETURN_TO, here + location.search);
+      if (here !== R.AUTH && here !== R.COMPLETE) localStorage.setItem(K.RETURN_TO, here + (here === R.AD && !location.search && window.__AD_ID__ ? '?id=' + window.__AD_ID__ : location.search));
       Utils.go(R.AUTH);
     },
     // وجهة صالحة فقط (صفحة داخلية، وليست صفحة الدخول نفسها)
