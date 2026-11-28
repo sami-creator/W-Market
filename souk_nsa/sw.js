@@ -2,7 +2,7 @@
 /* sw.js — Service Worker: كاش شامل (HTML + CSS + JS + بيانات) */
 const VERSION = 'souk-v3';
 const STATIC = [
-  '/', 'index.html', 'auth.html', 'profile.html',
+  '/', 'index.html', 'auth.html','ad-details.html', 'profile.html',
   'edit-profile.html', 'post-ad.html', 'my-ads.html', 'favorites.html',
   'notifications.html', 'settings.html', 'chat.html', 'verify.html',
   'complete-profile.html', 'ad-stats.html', 'smart_agent.html', '404.html',
