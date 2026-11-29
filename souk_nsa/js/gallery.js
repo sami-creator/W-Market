@@ -6,18 +6,18 @@
   function preload(src) { if (!src || cache.has(src)) return; cache.add(src); const i = new Image(); i.decoding = 'async'; i.src = src; }
 
   const Gallery = {
-    mount(container, images) {
+    mount(container, images, altText) {
       container.replaceChildren();
       const list = images.length ? images : [{ path_medium: null, path_large: null, path_thumb: null }];
       let i = 0;
-      const main = el('img', { class: 'gallery__main', alt: '' });
+      const main = el('img', { class: 'gallery__main', alt: altText || '' });
       main.addEventListener('error', () => { main.src = 'assets/images/placeholder.svg'; });
       const count = el('span', { class: 'gallery__count' });
       const thumbs = el('div', { class: 'gallery__thumbs' });
       const src = (n, k) => Utils.imgUrl(list[n][k] || list[n].path_medium, k === 'path_large' ? 'large' : 'medium');
 
       list.forEach((im, n) => {
-        const th = el('img', { alt: '', loading: 'lazy', src: Utils.imgUrl(im.path_thumb, 'thumb') });
+        const th = el('img', { alt: altText ? altText + ' - ' + (n + 1) : '', loading: 'lazy', src: Utils.imgUrl(im.path_thumb, 'thumb') });
         th.addEventListener('click', () => show(n)); thumbs.append(th);
       });
       const show = n => {
@@ -44,7 +44,7 @@
       const isRtl = () => document.dir === 'rtl' || document.documentElement.dir === 'rtl';
       const openLightbox = start => {
         let k = start;
-        const big = el('img', { class: 'gallery-lb__img', alt: '', draggable: 'false' });
+        const big = el('img', { class: 'gallery-lb__img', alt: altText || '', draggable: 'false' });
         big.addEventListener('error', () => { if (!big.dataset.fb) { big.dataset.fb = '1'; big.src = src(k, 'path_medium'); } });
         const lbCount = el('span', { class: 'gallery-lb__count' });
         const ov = el('div', { class: 'gallery-lb', role: 'dialog', 'aria-modal': 'true' }, [big]);

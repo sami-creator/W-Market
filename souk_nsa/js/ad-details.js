@@ -261,7 +261,7 @@
     const video = ad.video_url && safeLink(ad.video_url);
 
     // ───────── المعرض + طبقات فوق الصورة (فيديو، مشاهدات، إعجابات) ─────────
-    Gallery.mount($('#gallery'), imgs);
+    Gallery.mount($('#gallery'), imgs, ad.title);
 
     // ───────── انتقال تلقائي بين الصور (يبدأ فوراً، يتوقف عند ضغط thumbnail) ─────────
     (function startPhotoAutoScroll() {

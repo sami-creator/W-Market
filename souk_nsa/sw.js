@@ -1,13 +1,12 @@
 /*قمت بحذف ad-details من السطر 4*/
 /* sw.js — Service Worker: كاش شامل (HTML + CSS + JS + بيانات) */
-const VERSION = 'souk-v3';
+const VERSION = 'souk-v4';
 const STATIC = [
   '/', 'index.html', 'auth.html','profile.html',
   'edit-profile.html', 'post-ad.html', 'my-ads.html', 'favorites.html',
-  'notifications.html', 'settings.html', 'chat.html', 'verify.html',
+  'notifications.html', 'settings.html', 'chat.html',
   'complete-profile.html', 'ad-stats.html', 'smart_agent.html', '404.html',
-  'privacy.html',
-  'css/base.css', 'css/components.css', 'css/themes.css', 'css/pages.css', 'css/rtl.css',
+  'privacy.html','css/main.css',
   'js/env.js', 'js/config.js', 'js/app.js', 'js/ui.js', 'js/ads.js',
   'js/ad-details.js', 'js/cards.js', 'js/search.js', 'js/filters.js',
   'js/profile.js', 'js/settings.js', 'js/notifications.js', 'js/post-ad.js',
