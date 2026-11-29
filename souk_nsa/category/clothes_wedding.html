@@ -66,11 +66,24 @@
 <meta name="theme-color" content="#e11d48">
 
 <!-- ══ CSS ══ -->
-<link rel="stylesheet" href="../css/themes.css?v=1.1.0">
-<link rel="stylesheet" href="../css/base.css?v=1.1.0">
-<link rel="stylesheet" href="../css/rtl.css?v=1.1.0">
-<link rel="stylesheet" href="../css/components.css?v=1.1.0">
-<link rel="stylesheet" href="../css/pages.css?v=1.1.0">
+<link rel="stylesheet" href="../css/main.css?v=1.2.0">
+<style>
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.breadcrumb a{color:inherit;text-decoration:none}
+.category-desc{color:var(--muted);line-height:1.8;margin:8px 0 0}
+.grid{min-height:70vh;align-content:start}
+.cat-guide{padding:2rem 0 1rem;border-top:1px solid var(--border);margin-top:2rem}
+.cat-guide h2{font-size:1.3rem;margin:0 0 .75rem}
+.cat-guide h3{font-size:1rem;font-weight:700;margin:1.5rem 0 .5rem;color:var(--c-primary)}
+.cat-guide h4{font-size:.95rem;font-weight:700;margin:1rem 0 .4rem}
+.cat-guide p,.cat-guide li{color:var(--muted);line-height:1.8}
+.cat-guide p{margin:0 0 .75rem}
+.cat-guide ul{padding-inline-start:1.1rem;margin:0}
+.cat-guide li{margin-bottom:.35rem}
+.cat-guide strong{color:var(--text)}
+.cat-links{display:flex;flex-wrap:wrap;gap:8px 14px}
+.cat-links a{color:var(--c-primary);text-decoration:none}
+</style>
 </head>
 <body data-page="home" data-category="clothes_wedding">
 
@@ -90,6 +103,47 @@
   <div id="active-tags" class="active-filters"></div>
   <section id="grid" class="grid" aria-live="polite" aria-label="إعلانات ملابس الأعراس الجزائرية"></section>
   <div id="sentinel" class="load-more"></div>
+
+  <section class="cat-guide">
+    <h2>دليل ملابس الأعراس الجزائرية</h2>
+    <p>تجمع هذه الصفحة إعلانات الأزياء التي تُلبس في الأفراح الجزائرية، من الزي التقليدي الذي يختلف من منطقة إلى أخرى إلى الفساتين العصرية. تعرضها بائعات من مختلف الولايات، ويمكنك التواصل مع البائعة مباشرة لسؤالها عن المقاس والخامة وإمكانية الكراء أو التفصيل.</p>
+    <h3>الأصناف المتوفرة</h3>
+    <ul>
+      <li><strong>الكراكو</strong> (Karakou): زي العاصمة الشهير، جاكيت مخملي مطرز بالخيوط الذهبية يُلبس مع سروال.</li>
+      <li><strong>القندورة الثقيلة</strong> (Gandoura): فستان بتطريز ثقيل يُلبس في الأعراس والمناسبات الكبرى.</li>
+      <li><strong>القندورة القسنطينية</strong> (Gandoura constantinoise): قندورة من قسنطينة تتميز بالتطريز بخيوط الفتلة والمجبود.</li>
+      <li><strong>الشدة التلمسانية</strong> (Chedda): طقم العروس التلمسانية المعروف بتاجه الذهبي المميز.</li>
+      <li><strong>التكشيطة</strong> (Takchita): زي من قطعتين أصله مغربي، منتشر في الأعراس الجزائرية.</li>
+      <li><strong>فساتين الزفاف</strong> (Robes de mariée): فساتين العروس العصرية بتصاميمها وقصاتها المتنوعة.</li>
+      <li><strong>القفطان</strong> (Caftan): ثوب طويل مطرز تلبسه العروس والمدعوات.</li>
+      <li><strong>بلوزة العرس</strong> (Haut de mariage): بلوزات مناسبات تُنسق مع تنورة أو سروال.</li>
+      <li><strong>الجابادور</strong> (Jabador): زي من قطعتين، قميص وسروال، بتطريز يناسب الحفلات.</li>
+      <li><strong>الملحفة</strong> (Melhfa): قماش طويل ملون تلبسه النساء في الجنوب والمناطق الصحراوية.</li>
+      <li><strong>فستان العروس الصغيرة</strong> (Robe petite mariée): فساتين للوصيفات والبنات الصغيرات في الأعراس.</li>
+      <li><strong>إكسسوارات العرس</strong> (Accessoires de mariage): تيجان وطرح وإكسسوارات تكمل إطلالة العروس.</li>
+    </ul>
+    <h3>نصائح قبل الشراء</h3>
+    <ul>
+      <li>اسألي البائعة عن القياسات بالسنتيمتر (الصدر والخصر والطول) ولا تعتمدي على رقم المقاس وحده.</li>
+      <li>اطلبي صوراً قريبة للتطريز، وفي ضوء النهار إن أمكن، لأن الألوان الذهبية تتغير في الصور.</li>
+      <li>القطع الثقيلة غالية الثمن، فكري في الكراء، وتجدين إعلانات الكراء في قسم الخدمات.</li>
+      <li>اتفقي على موعد التسليم قبل الحفل بوقت كافٍ لتجربة القطعة وتعديلها إن لزم.</li>
+    </ul>
+    <h3>أسئلة شائعة</h3>
+    <p><strong>هل أستطيع كراء قندورة أو فستان بدل شرائه؟</strong><br>نعم، تعرض بعض البائعات الكراء، وتجدين هذه الإعلانات في قسم الخدمات تحت «كراء فساتين وإكسسوارات».</p>
+    <p><strong>كيف أعرف أن البائعة موثوقة؟</strong><br>ابحثي عن شارة التوثيق في حسابها، واقرئي تقييمات المشتريات السابقات قبل الاتفاق.</p>
+    <p><strong>هل يتوفر التوصيل إلى ولايتي؟</strong><br>كثير من البائعات يوفرن التوصيل إلى مختلف الولايات، لكن الاتفاق يتم بينك وبين البائعة، فاسأليها عنه عبر الدردشة قبل الشراء.</p>
+    <h3>تصفحي أقسامًا أخرى</h3>
+    <nav class="cat-links" aria-label="أقسام أخرى">
+      <a href="clothes_work.html">ملابس العمل</a>
+      <a href="clothes_evening.html">ملابس السهرات</a>
+      <a href="clothes_beach.html">ملابس البحر</a>
+      <a href="clothes_girls.html">ملابس البنات الصغار</a>
+      <a href="shoes.html">أحذية نسائية</a>
+      <a href="products.html">منتجات نسائية</a>
+      <a href="services.html">خدمات</a>
+    </nav>
+  </section>
 
 </main>
 

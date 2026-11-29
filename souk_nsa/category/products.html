@@ -66,11 +66,24 @@
 <meta name="theme-color" content="#e11d48">
 
 <!-- ══ CSS ══ -->
-<link rel="stylesheet" href="../css/themes.css?v=1.1.0">
-<link rel="stylesheet" href="../css/base.css?v=1.1.0">
-<link rel="stylesheet" href="../css/rtl.css?v=1.1.0">
-<link rel="stylesheet" href="../css/components.css?v=1.1.0">
-<link rel="stylesheet" href="../css/pages.css?v=1.1.0">
+<link rel="stylesheet" href="../css/main.css?v=1.2.0">
+<style>
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.breadcrumb a{color:inherit;text-decoration:none}
+.category-desc{color:var(--muted);line-height:1.8;margin:8px 0 0}
+.grid{min-height:70vh;align-content:start}
+.cat-guide{padding:2rem 0 1rem;border-top:1px solid var(--border);margin-top:2rem}
+.cat-guide h2{font-size:1.3rem;margin:0 0 .75rem}
+.cat-guide h3{font-size:1rem;font-weight:700;margin:1.5rem 0 .5rem;color:var(--c-primary)}
+.cat-guide h4{font-size:.95rem;font-weight:700;margin:1rem 0 .4rem}
+.cat-guide p,.cat-guide li{color:var(--muted);line-height:1.8}
+.cat-guide p{margin:0 0 .75rem}
+.cat-guide ul{padding-inline-start:1.1rem;margin:0}
+.cat-guide li{margin-bottom:.35rem}
+.cat-guide strong{color:var(--text)}
+.cat-links{display:flex;flex-wrap:wrap;gap:8px 14px}
+.cat-links a{color:var(--c-primary);text-decoration:none}
+</style>
 </head>
 <body data-page="home" data-category="products">
 
@@ -90,6 +103,62 @@
   <div id="active-tags" class="active-filters"></div>
   <section id="grid" class="grid" aria-live="polite" aria-label="إعلانات منتجات نسائية"></section>
   <div id="sentinel" class="load-more"></div>
+
+  <section class="cat-guide">
+    <h2>دليل المنتجات النسائية</h2>
+    <p>منتجات العناية بالبشرة والشعر ومستحضرات التجميل والعطور والأظافر، تعرضها بائعات في مختلف الولايات. تجدين هنا ما تحتاجينه لروتينك اليومي ولإطلالة المناسبات.</p>
+    <h3>الأصناف المتوفرة</h3>
+    <h4>العناية بالبشرة</h4>
+    <ul>
+      <li><strong>غسول الوجه</strong> (Nettoyant visage): غسول وجل ومنظفات للبشرة.</li>
+      <li><strong>كريم الوجه</strong> (Crème visage): كريمات مرطبة ونهارية وليلية.</li>
+      <li><strong>السيروم</strong> (Sérum): سيروم الوجه والشعر بمكونات مختلفة.</li>
+      <li><strong>واقي الشمس</strong> (Crème solaire): كريمات حماية من الشمس.</li>
+    </ul>
+    <h4>العناية بالشعر</h4>
+    <ul>
+      <li><strong>الشامبو والبلسم</strong> (Shampoing): شامبوهات وبلسم لأنواع الشعر المختلفة.</li>
+      <li><strong>زيوت الشعر</strong> (Huile d'argan, huile de coco): زيت الأرغان وزيت جوز الهند وغيرهما.</li>
+      <li><strong>ماسكات الشعر</strong> (Masque capillaire): ماسكات وأقنعة مغذية للشعر.</li>
+      <li><strong>صبغات الشعر</strong> (Colorations): صبغات بألوان متعددة.</li>
+      <li><strong>الشعر المستعار</strong> (Perruques): باروكات بأنواع وأطوال مختلفة.</li>
+    </ul>
+    <h4>المكياج والأظافر</h4>
+    <ul>
+      <li><strong>مستحضرات التجميل</strong> (Maquillage): أحمر شفاه وأساس وغيرها.</li>
+      <li><strong>فرش وأدوات المكياج</strong> (Pinceaux, éponges): فرش وإسفنجات وأدوات تجميل.</li>
+      <li><strong>الأظافر الاصطناعية</strong> (Faux ongles): أظافر جاهزة بأشكال وألوان متعددة.</li>
+      <li><strong>طلاء الأظافر ومزيله</strong> (Vernis, dissolvant): مناكير وجل ومزيل الطلاء.</li>
+    </ul>
+    <h4>العطور وأخرى</h4>
+    <ul>
+      <li><strong>العطور</strong> (Parfums): عطور نسائية بأنواع مختلفة.</li>
+      <li><strong>مزيل العرق</strong> (Déodorants): رول أون وبخاخات.</li>
+      <li><strong>العدسات اللاصقة</strong> (Lentilles de contact): عدسات طبية وملونة.</li>
+      <li><strong>منتجات العناية الشخصية</strong>: منتجات النظافة والعناية الشخصية للنساء.</li>
+    </ul>
+    <h3>نصائح قبل الشراء</h3>
+    <ul>
+      <li>تحققي من تاريخ الانتهاء، واطلبي صورة للعلبة والملصق قبل الاتفاق.</li>
+      <li>اقرئي المكونات واختاري ما يناسب نوع بشرتك وشعرك، وجربي المنتجات الجديدة على مساحة صغيرة أولاً.</li>
+      <li>انتبهي للأسعار المنخفضة جداً للماركات الأصلية، واسألي عن مصدر المنتج.</li>
+      <li>العدسات اللاصقة: استشيري مختصة بصريات قبل استعمالها لأول مرة.</li>
+    </ul>
+    <h3>أسئلة شائعة</h3>
+    <p><strong>كيف أتأكد أن المنتج أصلي؟</strong><br>اسألي عن مصدره، واطلبي صوراً للعبوة وتاريخ الصلاحية، وفضلي البائعات الموثقات وأصحاب التقييمات الجيدة.</p>
+    <p><strong>هل المنتجات جديدة؟</strong><br>يوضح الإعلان حالة المنتج، وإن لم يذكرها فاسألي البائعة قبل الشراء.</p>
+    <p><strong>هل يمكنني تجربة المنتج قبل الشراء؟</strong><br>هذا يعود لاتفاقك مع البائعة، وغالباً يمكنك طلب عينة صغيرة أو صور وتفاصيل إضافية.</p>
+    <h3>تصفحي أقسامًا أخرى</h3>
+    <nav class="cat-links" aria-label="أقسام أخرى">
+      <a href="clothes_wedding.html">ملابس الأعراس</a>
+      <a href="clothes_work.html">ملابس العمل</a>
+      <a href="clothes_evening.html">ملابس السهرات</a>
+      <a href="clothes_beach.html">ملابس البحر</a>
+      <a href="clothes_girls.html">ملابس البنات الصغار</a>
+      <a href="shoes.html">أحذية نسائية</a>
+      <a href="services.html">خدمات</a>
+    </nav>
+  </section>
 
 </main>
 

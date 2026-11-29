@@ -66,11 +66,24 @@
 <meta name="theme-color" content="#e11d48">
 
 <!-- ══ CSS ══ -->
-<link rel="stylesheet" href="../css/themes.css?v=1.1.0">
-<link rel="stylesheet" href="../css/base.css?v=1.1.0">
-<link rel="stylesheet" href="../css/rtl.css?v=1.1.0">
-<link rel="stylesheet" href="../css/components.css?v=1.1.0">
-<link rel="stylesheet" href="../css/pages.css?v=1.1.0">
+<link rel="stylesheet" href="../css/main.css?v=1.2.0">
+<style>
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.breadcrumb a{color:inherit;text-decoration:none}
+.category-desc{color:var(--muted);line-height:1.8;margin:8px 0 0}
+.grid{min-height:70vh;align-content:start}
+.cat-guide{padding:2rem 0 1rem;border-top:1px solid var(--border);margin-top:2rem}
+.cat-guide h2{font-size:1.3rem;margin:0 0 .75rem}
+.cat-guide h3{font-size:1rem;font-weight:700;margin:1.5rem 0 .5rem;color:var(--c-primary)}
+.cat-guide h4{font-size:.95rem;font-weight:700;margin:1rem 0 .4rem}
+.cat-guide p,.cat-guide li{color:var(--muted);line-height:1.8}
+.cat-guide p{margin:0 0 .75rem}
+.cat-guide ul{padding-inline-start:1.1rem;margin:0}
+.cat-guide li{margin-bottom:.35rem}
+.cat-guide strong{color:var(--text)}
+.cat-links{display:flex;flex-wrap:wrap;gap:8px 14px}
+.cat-links a{color:var(--c-primary);text-decoration:none}
+</style>
 </head>
 <body data-page="home" data-category="clothes_beach">
 
@@ -90,6 +103,44 @@
   <div id="active-tags" class="active-filters"></div>
   <section id="grid" class="grid" aria-live="polite" aria-label="إعلانات ملابس البحر والصيف"></section>
   <div id="sentinel" class="load-more"></div>
+
+  <section class="cat-guide">
+    <h2>دليل ملابس البحر والشاطئ</h2>
+    <p>كل ما تحتاجينه لموسم البحر والمسبح: ملابس سباحة بقصات متنوعة، وبدائل ساترة، وإكسسوارات الشاطئ. تعرض البائعات قطعاً بمقاسات مختلفة، ويمكنك تصفح الأصناف حسب نوع القطعة.</p>
+    <h3>الأصناف المتوفرة</h3>
+    <ul>
+      <li><strong>ملابس السباحة</strong> (Maillots de bain): مجموعة متنوعة من الأطقم بألوان وقصات مختلفة.</li>
+      <li><strong>البوركيني</strong> (Burkini): لباس سباحة ساتر يغطي معظم الجسم مع غطاء للرأس.</li>
+      <li><strong>ملابس الشاطئ</strong> (Paréo): قطع خفيفة تُلبس فوق لباس البحر أو تُلف على الخصر.</li>
+      <li><strong>البيكيني</strong> (Bikini): لباس سباحة من قطعتين.</li>
+      <li><strong>المايوه قطعة واحدة</strong> (Maillot une pièce): لباس سباحة من قطعة واحدة بقصات متعددة.</li>
+      <li><strong>شورت السباحة</strong> (Short de bain): شورت خفيف سريع الجفاف للبحر والمسبح.</li>
+      <li><strong>روب الشاطئ</strong> (Peignoir): روب خفيف لما بعد السباحة.</li>
+      <li><strong>صندل الشاطئ</strong> (Tongs): شباشب وصنادل مناسبة للرمل والماء.</li>
+      <li><strong>قبعة الشاطئ</strong> (Chapeau de plage): قبعات قش وقبعات واقية من الشمس.</li>
+    </ul>
+    <h3>نصائح قبل الشراء</h3>
+    <ul>
+      <li>اختاري خامة سريعة الجفاف ومقاومة للكلور وملح البحر.</li>
+      <li>اسألي عن المقاس بدقة، فمقاسات ملابس السباحة تختلف من بائعة لأخرى.</li>
+      <li>قد لا تقبل البائعة إرجاع ملابس السباحة لأسباب النظافة، فاتفقي معها على الشروط قبل الشراء.</li>
+      <li>لا تنسي واقي الشمس، تجدينه في قسم المنتجات النسائية.</li>
+    </ul>
+    <h3>أسئلة شائعة</h3>
+    <p><strong>ما الفرق بين البوركيني ولباس السباحة العادي؟</strong><br>البوركيني يغطي معظم الجسم ويأتي مع غطاء للرأس، أما لباس السباحة العادي فيأتي بقصات متنوعة من قطعة أو قطعتين.</p>
+    <p><strong>هل أجد مقاسات كبيرة؟</strong><br>تختلف المقاسات المتوفرة من بائعة لأخرى، اسأليها عن المقاس أو اطلبي صورة لجدول القياسات.</p>
+    <p><strong>هل يمكنني طلب لون أو مقاس غير موجود في الإعلان؟</strong><br>قد توفره بعض البائعات عند الطلب، فاسأليها عبر الدردشة.</p>
+    <h3>تصفحي أقسامًا أخرى</h3>
+    <nav class="cat-links" aria-label="أقسام أخرى">
+      <a href="clothes_wedding.html">ملابس الأعراس</a>
+      <a href="clothes_work.html">ملابس العمل</a>
+      <a href="clothes_evening.html">ملابس السهرات</a>
+      <a href="clothes_girls.html">ملابس البنات الصغار</a>
+      <a href="shoes.html">أحذية نسائية</a>
+      <a href="products.html">منتجات نسائية</a>
+      <a href="services.html">خدمات</a>
+    </nav>
+  </section>
 
 </main>
 

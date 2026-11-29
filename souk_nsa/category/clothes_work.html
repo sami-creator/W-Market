@@ -66,11 +66,24 @@
 <meta name="theme-color" content="#e11d48">
 
 <!-- ══ CSS ══ -->
-<link rel="stylesheet" href="../css/themes.css?v=1.1.0">
-<link rel="stylesheet" href="../css/base.css?v=1.1.0">
-<link rel="stylesheet" href="../css/rtl.css?v=1.1.0">
-<link rel="stylesheet" href="../css/components.css?v=1.1.0">
-<link rel="stylesheet" href="../css/pages.css?v=1.1.0">
+<link rel="stylesheet" href="../css/main.css?v=1.2.0">
+<style>
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.breadcrumb a{color:inherit;text-decoration:none}
+.category-desc{color:var(--muted);line-height:1.8;margin:8px 0 0}
+.grid{min-height:70vh;align-content:start}
+.cat-guide{padding:2rem 0 1rem;border-top:1px solid var(--border);margin-top:2rem}
+.cat-guide h2{font-size:1.3rem;margin:0 0 .75rem}
+.cat-guide h3{font-size:1rem;font-weight:700;margin:1.5rem 0 .5rem;color:var(--c-primary)}
+.cat-guide h4{font-size:.95rem;font-weight:700;margin:1rem 0 .4rem}
+.cat-guide p,.cat-guide li{color:var(--muted);line-height:1.8}
+.cat-guide p{margin:0 0 .75rem}
+.cat-guide ul{padding-inline-start:1.1rem;margin:0}
+.cat-guide li{margin-bottom:.35rem}
+.cat-guide strong{color:var(--text)}
+.cat-links{display:flex;flex-wrap:wrap;gap:8px 14px}
+.cat-links a{color:var(--c-primary);text-decoration:none}
+</style>
 </head>
 <body data-page="home" data-category="clothes_work">
 
@@ -90,6 +103,43 @@
   <div id="active-tags" class="active-filters"></div>
   <section id="grid" class="grid" aria-live="polite" aria-label="إعلانات ملابس العمل للمرأة"></section>
   <div id="sentinel" class="load-more"></div>
+
+  <section class="cat-guide">
+    <h2>دليل ملابس العمل للمرأة</h2>
+    <p>ملابس رسمية وعملية للموظفات والعاملات في المكاتب والمدارس والمستشفيات: بدلات وقمصان وعبايات، إضافة إلى الزي الموحد والملابس الطبية. تعرض كل بائعة تفاصيل قطعها في إعلانها، ويمكنك سؤالها مباشرة عن المقاسات والخامة.</p>
+    <h3>الأصناف المتوفرة</h3>
+    <ul>
+      <li><strong>البدلات</strong> (Tailleurs): بدلة رسمية بجاكيت وبنطلون أو تنورة، تُعرف أيضاً بالتايور.</li>
+      <li><strong>القمصان</strong> (Chemises): قمصان نسائية كلاسيكية للدوام والمقابلات.</li>
+      <li><strong>العبايات</strong> (Abayas): عبايات عملية بقصات بسيطة ومريحة للعمل.</li>
+      <li><strong>البناطيل</strong> (Pantalons): بناطيل قماش بقصات مستقيمة أو واسعة.</li>
+      <li><strong>الجيبات</strong> (Jupes): تنانير طويلة وقصيرة بقصات رسمية.</li>
+      <li><strong>الجاكيتات</strong> (Vestes): جاكيتات وبليزر ومعاطف تُلبس فوق ملابس الدوام.</li>
+      <li><strong>البلوزات</strong> (Blouses): بلوزات وتونيك مناسبة للمكتب.</li>
+      <li><strong>الزي الموحد</strong> (Uniformes): مآزر وأزياء موحدة للمدارس والمطاعم والمؤسسات.</li>
+      <li><strong>الملابس الطبية</strong> (Tenues médicales): بلوزات وبدلات للممرضات والعاملات في القطاع الصحي.</li>
+    </ul>
+    <h3>نصائح قبل الشراء</h3>
+    <ul>
+      <li>اختاري الأقمشة التي لا تتجعد بسرعة إن كان دوامك طويلاً.</li>
+      <li>للزي الموحد أو الطبي، اسألي البائعة هل القطعة بالمفرد أم طقم، وهل هناك تخفيض عند شراء عدة قطع.</li>
+      <li>اطلبي صورة للقطعة على علاقة أو مرتدية للتأكد من القصة.</li>
+    </ul>
+    <h3>أسئلة شائعة</h3>
+    <p><strong>هل أستطيع طلب كمية من الزي الموحد لمؤسسة أو مدرسة؟</strong><br>تواصلي مع البائعة عبر الدردشة واسأليها عن الكميات والتخفيض وإمكانية التفصيل بمقاسات مختلفة.</p>
+    <p><strong>هل يمكن تعديل القطعة بعد شرائها؟</strong><br>نعم، كثير من الخياطات يعرضن خدماتهن في قسم الخدمات تحت «خياطة وتعديل».</p>
+    <p><strong>كيف أبحث عن قطعة بمقاسي؟</strong><br>اكتبي في البحث اسم القطعة مع المقاس، أو استعملي زر التصفية لتحديد الولاية والسعر.</p>
+    <h3>تصفحي أقسامًا أخرى</h3>
+    <nav class="cat-links" aria-label="أقسام أخرى">
+      <a href="clothes_wedding.html">ملابس الأعراس</a>
+      <a href="clothes_evening.html">ملابس السهرات</a>
+      <a href="clothes_beach.html">ملابس البحر</a>
+      <a href="clothes_girls.html">ملابس البنات الصغار</a>
+      <a href="shoes.html">أحذية نسائية</a>
+      <a href="products.html">منتجات نسائية</a>
+      <a href="services.html">خدمات</a>
+    </nav>
+  </section>
 
 </main>
 

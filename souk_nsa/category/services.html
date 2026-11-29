@@ -66,11 +66,24 @@
 <meta name="theme-color" content="#e11d48">
 
 <!-- ══ CSS ══ -->
-<link rel="stylesheet" href="../css/themes.css?v=1.1.0">
-<link rel="stylesheet" href="../css/base.css?v=1.1.0">
-<link rel="stylesheet" href="../css/rtl.css?v=1.1.0">
-<link rel="stylesheet" href="../css/components.css?v=1.1.0">
-<link rel="stylesheet" href="../css/pages.css?v=1.1.0">
+<link rel="stylesheet" href="../css/main.css?v=1.2.0">
+<style>
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:12px 0 4px}
+.breadcrumb a{color:inherit;text-decoration:none}
+.category-desc{color:var(--muted);line-height:1.8;margin:8px 0 0}
+.grid{min-height:70vh;align-content:start}
+.cat-guide{padding:2rem 0 1rem;border-top:1px solid var(--border);margin-top:2rem}
+.cat-guide h2{font-size:1.3rem;margin:0 0 .75rem}
+.cat-guide h3{font-size:1rem;font-weight:700;margin:1.5rem 0 .5rem;color:var(--c-primary)}
+.cat-guide h4{font-size:.95rem;font-weight:700;margin:1rem 0 .4rem}
+.cat-guide p,.cat-guide li{color:var(--muted);line-height:1.8}
+.cat-guide p{margin:0 0 .75rem}
+.cat-guide ul{padding-inline-start:1.1rem;margin:0}
+.cat-guide li{margin-bottom:.35rem}
+.cat-guide strong{color:var(--text)}
+.cat-links{display:flex;flex-wrap:wrap;gap:8px 14px}
+.cat-links a{color:var(--c-primary);text-decoration:none}
+</style>
 </head>
 <body data-page="home" data-category="services">
 
@@ -90,6 +103,71 @@
   <div id="active-tags" class="active-filters"></div>
   <section id="grid" class="grid" aria-live="polite" aria-label="إعلانات خدمات نسائية"></section>
   <div id="sentinel" class="load-more"></div>
+
+  <section class="cat-guide">
+    <h2>دليل الخدمات النسائية</h2>
+    <p>خدمات تقدمها نساء موهوبات في الجزائر: التجميل والعناية والمكياج، وتنظيم الأفراح والحفلات، والطبخ والحلويات المنزلية، والتصوير والخياطة. تصفحي الإعلانات وتواصلي مع صاحبة الخدمة لتحديد الموعد والسعر.</p>
+    <h3>الأصناف المتوفرة</h3>
+    <h4>الشعر والتجميل</h4>
+    <ul>
+      <li><strong>قص الشعر</strong> (Coiffure): كوافيرات يقدمن القص والتسريح.</li>
+      <li><strong>صبغ الشعر</strong> (Coloration, balayage): صبغات وأومبري وهايلايت.</li>
+      <li><strong>تمليس الشعر</strong> (Lissage kératine): تمليس بالبروتين أو الكيراتين.</li>
+      <li><strong>تجعيد الشعر</strong> (Bouclage): بوكلات وتجعيد دائم أو مؤقت.</li>
+      <li><strong>تركيب الشعر</strong> (Extensions): تركيب الإكستنشن الطبيعي والاصطناعي.</li>
+      <li><strong>المكياج</strong> (Maquillage de mariée): مكياج العرائس والسهرات والمناسبات.</li>
+    </ul>
+    <h4>الأظافر والعناية بالجسم</h4>
+    <ul>
+      <li><strong>الأظافر</strong> (Manucure, pédicure): تركيب الأظافر والمانيكير والباديكير.</li>
+      <li><strong>العناية بالبشرة</strong> (Soins du visage): تنظيف الوجه وجلسات العناية.</li>
+      <li><strong>المساج</strong> (Massage): جلسات مساج للاسترخاء.</li>
+      <li><strong>الحمام المغربي</strong> (Hammam): جلسات حمام تقليدي وحمام العروس.</li>
+      <li><strong>إزالة الشعر</strong> (Épilation): إزالة الشعر بالشمع أو السكر.</li>
+    </ul>
+    <h4>الأفراح والحفلات</h4>
+    <ul>
+      <li><strong>تنظيم الحفلات</strong> (Organisation de fêtes): تنظيم الأعراس وأعياد الميلاد والمناسبات.</li>
+      <li><strong>DJ والفرق النسائية</strong> (Troupe féminine): فرق نسائية وDJ لإحياء الحفلات.</li>
+      <li><strong>ديكور القاعات</strong> (Décoration de salle): تزيين القاعات والمناسبات.</li>
+      <li><strong>تأجير الكراسي والطاولات</strong> (Location chaises et tables): كراء المستلزمات للحفلات.</li>
+      <li><strong>خدمة التقديم</strong> (Serveuses): نادلات لخدمة الضيافة في الحفلات.</li>
+      <li><strong>نقل العرائس</strong> (Voiture de mariée): سيارات لنقل العروس.</li>
+      <li><strong>كراء الفساتين والإكسسوارات</strong> (Location de robes): كراء قنادر وفساتين وإكسسوارات.</li>
+    </ul>
+    <h4>الطبخ والحلويات</h4>
+    <ul>
+      <li><strong>الطبخ المنزلي</strong> (Cuisine maison): أكلات منزلية وتحضير الوجبات.</li>
+      <li><strong>الحلويات المنزلية</strong> (Pâtisserie maison): حلويات تقليدية وعصرية وحلويات الأعراس.</li>
+    </ul>
+    <h4>التصوير والخياطة</h4>
+    <ul>
+      <li><strong>التصوير الفوتوغرافي</strong> (Photographe): تصوير الأعراس والحفلات وجلسات التصوير.</li>
+      <li><strong>تصوير الفيديو</strong> (Vidéaste): تصوير الفيديو والمونتاج.</li>
+      <li><strong>خياطة وتعديل</strong> (Couture, retouche): خياطة وتفصيل وتعديل الملابس.</li>
+    </ul>
+    <h3>نصائح قبل الحجز</h3>
+    <ul>
+      <li>اتفقي مسبقاً على السعر والموعد والتفاصيل كتابةً عبر الدردشة.</li>
+      <li>اطلبي أمثلة من أعمال سابقة (صور أو فيديو) وراجعي تقييمات الزبونات.</li>
+      <li>للأفراح، احجزي مبكراً فالمواعيد تمتلئ في مواسم الأعراس.</li>
+      <li>اتفقي على عربون بدل دفع المبلغ كاملاً مقدماً.</li>
+    </ul>
+    <h3>أسئلة شائعة</h3>
+    <p><strong>كيف أنشر إعلان خدمتي؟</strong><br>سجلي حسابك، ثم اضغطي على إضافة إعلان واختاري قسم الخدمات والصنف المناسب لخدمتك.</p>
+    <p><strong>كيف أجد خدمة في ولايتي؟</strong><br>استعملي زر التصفية لتحديد الولاية، أو اكتبي في البحث اسم الخدمة مع الولاية.</p>
+    <p><strong>كيف أتأكد من جدية صاحبة الخدمة؟</strong><br>انظري إلى شارة التوثيق والتقييمات، وتواصلي معها عبر الدردشة داخل الموقع قبل الاتفاق.</p>
+    <h3>تصفحي أقسامًا أخرى</h3>
+    <nav class="cat-links" aria-label="أقسام أخرى">
+      <a href="clothes_wedding.html">ملابس الأعراس</a>
+      <a href="clothes_work.html">ملابس العمل</a>
+      <a href="clothes_evening.html">ملابس السهرات</a>
+      <a href="clothes_beach.html">ملابس البحر</a>
+      <a href="clothes_girls.html">ملابس البنات الصغار</a>
+      <a href="shoes.html">أحذية نسائية</a>
+      <a href="products.html">منتجات نسائية</a>
+    </nav>
+  </section>
 
 </main>
 
