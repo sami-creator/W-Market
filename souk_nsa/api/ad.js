@@ -138,7 +138,6 @@ function inject(html, head, noscript) {
     .replace(/<meta\s+property="og:[^>]*>/gi, "")
     .replace(/<meta\s+name="twitter:[^>]*>/gi, "")
     .replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "")
-    .replace(/<head[^>]*>/i, (m) => `${m}\n<base href="/">`)
     .replace("</head>", () => `${head}\n</head>`);
   return noscript ? out.replace(/<body[^>]*>/i, (m) => `${m}\n${noscript}`) : out;
 }
