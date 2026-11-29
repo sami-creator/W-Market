@@ -33,10 +33,11 @@ module.exports = async (req, res) => {
     if (UUID.test(idParam))        rows = await sb(`ads?id=eq.${idParam}&select=*&limit=1`);
     else if (UUID.test(slugParam)) rows = await sb(`ads?id=eq.${slugParam}&select=*&limit=1`);
     else {
-      const m = slugParam.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i);
+      const m = slugParam.match(/-([0-9a-f]{8})$/i);
       if (m) {
-  rows = await sb(`ads?id=eq.${m[1].toLowerCase()}&select=*&limit=1`);
-}
+        const p = m[1].toLowerCase();
+        rows = await sb(`ads?id=like.${p}%&select=*&limit=1`);
+      }
     }
     ad = rows && rows[0];
     if (ad) {
