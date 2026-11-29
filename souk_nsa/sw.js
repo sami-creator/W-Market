@@ -61,6 +61,10 @@ self.addEventListener('fetch', e => {
 
   /* الملفات الثابتة: Cache-First */
   if (e.request.method === 'GET') {
+    if (url.pathname.startsWith('/ad/')) {
+      e.respondWith(fetch(e.request).catch(() => caches.match('index.html')));
+      return;
+    }
     e.respondWith(
       caches.match(e.request).then(cached => {
         if (cached) return cached;
