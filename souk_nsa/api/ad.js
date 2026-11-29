@@ -347,7 +347,7 @@ module.exports = async (req, res) => {
       const c = communes.find(x => x.id === ad.commune_id);
       communeAr = c ? c.ar : null;
     }
-  } catch (_e) { /* نكمل بدون أسماء عربية */ }
+  } catch (_e) { console.error("GEO ERROR:", _e.message); }
 
   // 4) بناء العنوان والوصف
   const imgUrl     = ogImage(rawImg);
