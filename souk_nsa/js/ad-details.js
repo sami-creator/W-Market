@@ -214,8 +214,7 @@
 
   App.pages['ad-details'] = async function () {
     await App.boot();
-        const id = window.__AD_ID__ || Utils.qs('id');
-    try { if (window.__AD_URL__ && location.href !== window.__AD_URL__) history.replaceState(null, '', window.__AD_URL__); } catch (e) {}
+            const id = (location.pathname.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i) || [])[1] || Utils.qs('id');
     if (!id || !/^[0-9a-f-]{36}$/i.test(id)) return Utils.go(R.HOME);
     await Promise.all([Categories.load(), Geo.load()]);
     const info = $('#info');
