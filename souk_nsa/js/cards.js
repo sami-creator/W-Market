@@ -79,7 +79,7 @@
   function adHref(ad) {
     const s = Categories.sub(ad.category_id, ad.subcategory_id), m = Categories.main(ad.category_id), w = ad.wilaya_id ? Geo.wilaya(ad.wilaya_id) : null;
     const base = [slugify((s && s.fr) || (m && m.fr) || 'annonce'), slugify(w && w.fr)].filter(Boolean).join('-').slice(0, 70).replace(/-+$/, '');
-    return '/ad/' + base + '-' + ad.id;
+    return '/ad/' + base + '-' + String(ad.id).slice(0, 8);;
   }
 
   const Cards = {
