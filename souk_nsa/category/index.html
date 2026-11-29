@@ -162,13 +162,17 @@
 
 <!-- ══ تفعيل فلتر الفئة تلقائياً عند تحميل الصفحة ══ -->
 <script>
-  // ينتظر جاهزية App ثم يضبط الفئة المحددة
-  document.addEventListener('app:ready', function () {
+  (function() {
     var catId = document.body.getAttribute('data-category');
-    if (catId && window.Search) {
-      Search.setFilter({ category_id: catId });
-    }
-  });
+    if (!catId) return;
+    try {
+      var saved = JSON.parse(localStorage.getItem('sn_filters') || '{}');
+      saved.category_id = catId;
+      saved.subcategory_id = '';
+      saved.attrs = {};
+      localStorage.setItem('sn_filters', JSON.stringify(saved));
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>
