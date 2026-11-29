@@ -323,7 +323,7 @@ module.exports = async (req, res) => {
   const path = `/ad/${slug}`;
   const pageUrl = SITE_URL + path;
   if (slugParam && slugParam !== slug) {
-    res.status(301);
+    res.statusCode = 301;
     res.setHeader("Location", path);
     res.setHeader("Cache-Control", "public, s-maxage=600");
     return res.end();
@@ -347,7 +347,7 @@ module.exports = async (req, res) => {
       const c = communes.find(x => x.id === ad.commune_id);
       communeAr = c ? c.ar : null;
     }
-  } catch (_e) { console.error("GEO ERROR:", _e.message); }
+  } catch (_e) { /* نكمل بدون أسماء عربية */ }
 
   // 4) بناء العنوان والوصف
   const imgUrl     = ogImage(rawImg);
@@ -457,13 +457,13 @@ function inject(html, head, noscript) {
 }
 
 function send(res, status, body) {
-  res.status(status);
+  res.statusCode = status;
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.setHeader("Cache-Control", status === 200
     ? "public, s-maxage=600, stale-while-revalidate=86400"
     : "public, s-maxage=60");
   res.setHeader("X-Robots-Tag", status === 200 ? "index, follow" : "noindex");
-  res.send(body);
+  res.end(body);
 }
 
 function esc(s) {
