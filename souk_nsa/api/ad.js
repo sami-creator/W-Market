@@ -170,9 +170,10 @@ function cleanAttr(val) {
 
 // ══ توليد الوصف الغني ══
 function buildDescription(ad, wilayaAr, dairaAr, communeAr, data) {
-  // إذا كان وصف البائعة أطول من 80 حرف نستخدمه مباشرة
+  // نستخدم وصف البائعة فقط إذا كان أطول من 80 حرف وبالعربية
   const rawDesc = String(ad.description || "").replace(/\s+/g, " ").trim();
-  if (rawDesc.length >= 80) {
+  const isArabic = /[\u0600-\u06FF]/.test(rawDesc);
+  if (rawDesc.length >= 80 && isArabic) {
     return rawDesc.length > 155
       ? rawDesc.slice(0, Math.max(rawDesc.lastIndexOf(" ", 155), 100)) + "…"
       : rawDesc;
