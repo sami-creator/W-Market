@@ -19,7 +19,7 @@ const STATIC = [
   'js/console-logger.js', 'js/verify.js', 'js/verify-category.js',
   'data/wilayas.json', 'data/dairas.json', 'data/communes.json',
   'data/categories.json', 'data/i18n/ar.json', 'data/i18n/fr.json', 'data/i18n/en.json',
-  'assets/images/favicon.png', 'assets/images/avatar.svg',
+  'assets/images/favicon.webp', 'assets/images/avatar.svg',
   'assets/images/placeholder.svg', 'assets/images/map-pin.svg'
 ];
 

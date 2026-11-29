@@ -5,7 +5,7 @@
 const { SITE_URL, sb, loadData, buildSlug } = require("./_lib");
 
 const SITE_NAME    = "سوق نسا";
-const DEFAULT_IMG  = `${SITE_URL}/landing/og.jpeg`;
+const DEFAULT_IMG  = `${SITE_URL}/landing/og.webp`;
 const CDN          = "https://ik.imagekit.io/6injqmphyw";
 const TEMPLATE_URL = `${SITE_URL}/ad-template.html`;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
