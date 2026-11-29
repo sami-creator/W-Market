@@ -7,7 +7,7 @@
 
   const SITE_NAME = 'سوق نسا';
   const SITE_URL  = 'https://souknsa.com';
-  const DEFAULT_IMAGE = SITE_URL + '/landing/og.jpeg';
+  const DEFAULT_IMAGE = SITE_URL + '/assets/images/og.jpeg';
 
   function setMeta(name, content, attr) {
     if (!content) return;
