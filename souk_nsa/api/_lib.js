@@ -41,7 +41,7 @@ function slugify(s) {
 function buildSlug(ad, data) {
   const label = data.sub[`${ad.category_id}/${ad.subcategory_id}`] || data.main[ad.category_id] || "annonce";
   const base = [slugify(label), slugify(data.wil[ad.wilaya_id])].filter(Boolean).join("-").slice(0, 70).replace(/-+$/, "");
-  return `${base}-${String(ad.id).slice(0, 8)}`;
+  return `${base}-${ad.id}`;
 }
 
 module.exports = { SITE_URL, sb, loadData, slugify, buildSlug };

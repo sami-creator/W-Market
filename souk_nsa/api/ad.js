@@ -1,6 +1,6 @@
 /**
  * api/ad.js — صفحة الإعلان (HTML حقيقي مع وسوم SEO كاملة)
- * يخدم: /ad/<slug>-<id8>  و  /ad-details.html?id=<uuid> (القديم)
+ * يخدم: /ad/<slug>-<uuid>  و  /ad-details.html?id=<uuid> (القديم)
  */
 const { SITE_URL, sb, loadData, buildSlug } = require("./_lib");
 
@@ -33,10 +33,9 @@ module.exports = async (req, res) => {
     if (UUID.test(idParam))        rows = await sb(`ads?id=eq.${idParam}&select=*&limit=1`);
     else if (UUID.test(slugParam)) rows = await sb(`ads?id=eq.${slugParam}&select=*&limit=1`);
     else {
-      const m = slugParam.match(/-([0-9a-f]{8})$/i);
+      const m = slugParam.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i);
       if (m) {
-        const p = m[1].toLowerCase();
-        rows = await sb(`ads?id=like.${p}%&select=*&limit=1`);
+        rows = await sb(`ads?id=eq.${m[1].toLowerCase()}&select=*&limit=1`);
       }
     }
     ad = rows && rows[0];
@@ -138,7 +137,7 @@ function inject(html, head, noscript) {
     .replace(/<meta\s+property="og:[^>]*>/gi, "")
     .replace(/<meta\s+name="twitter:[^>]*>/gi, "")
     .replace(/<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi, "")
-    .replace(/<head[^>]*>/i, (m) => `${m}\n<base href="/">`)   // ليعمل المسار /ad/... مع الملفات النسبية
+    .replace(/<head[^>]*>/i, (m) => `${m}\n<base href="/">`)
     .replace("</head>", () => `${head}\n</head>`);
   return noscript ? out.replace(/<body[^>]*>/i, (m) => `${m}\n${noscript}`) : out;
 }
