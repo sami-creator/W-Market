@@ -86,6 +86,9 @@
 </style>
 </head>
 <body data-page="home" data-category="clothes_wedding">
+<script>
+  (function(){try{var s=JSON.parse(localStorage.getItem('sn_filters')||'{}');s.category_id='clothes_wedding';s.subcategory_id='';s.attrs={};localStorage.setItem('sn_filters',JSON.stringify(s));}catch(e){}})();
+</script>
 
 <main class="container">
 
@@ -183,11 +186,5 @@
 <script src="../js/app.js?v=1.1.0" defer></script>
 <script src="../js/logger.js?v=1.1.0" defer></script>
 <script src="../js/pwa.js" defer></script>
-<script>
-  document.addEventListener('app:ready', function () {
-    var catId = document.body.getAttribute('data-category');
-    if (catId && window.Search) { Search.setFilter({ category_id: catId }); }
-  });
-</script>
 </body>
 </html>
