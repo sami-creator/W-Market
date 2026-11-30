@@ -7,7 +7,7 @@
 
   const SITE_NAME = 'سوق نسا';
   const SITE_URL  = 'https://souknsa.com';
-  const DEFAULT_IMAGE = SITE_URL + '/assets/images/og.webp';
+  const DEFAULT_IMAGE = SITE_URL + '/landing/og.jpeg';
 
   function setMeta(name, content, attr) {
     if (!content) return;
@@ -34,24 +34,21 @@
    * @param {Object} ad — كائن الإعلان من Supabase
    */
   window.SEO = {
-    updateAdMeta: function(ad) {
-    if (!ad) return;
-    
-    const title = (ad.title || '') + ' — ' + SITE_NAME;
-    const description = (ad.description || '').slice(0, 155).replace(/\n/g, ' ');
-    
-    const isSSR = !!window.__AD_ID__;
+    updateAdMeta: function (ad) {
+      if (!ad) return;
+
+      const isSSR       = !!window.__AD_ID__;
+      const title       = (ad.title || '') + ' — ' + SITE_NAME;
+      const description = (ad.description || '').slice(0, 155).replace(/\n/g, ' ');
       const imageUrl    = (ad.images && ad.images[0])
         ? ('https://ik.imagekit.io/6injqmphyw/tr:w-1200,h-630,fo-auto/' + ad.images[0])
         : DEFAULT_IMAGE;
       const pageUrl     = window.__AD_URL__ || (SITE_URL + '/ad-details.html?id=' + ad.id);
-      const price       = ad.price ? String(ad.price) + ' دج' : '';
       const imageAlt    = (ad.title || 'إعلان') + ' — سوق نسا';
 
-      // Title
-            // Title
+      // Title — لا نُعيد كتابته إذا أنتجته Edge Function
       if (!isSSR) document.title = title;
-      
+
       // Standard meta
       if (!isSSR) setMeta('description', description);
 
@@ -70,36 +67,37 @@
       });
 
       // Open Graph
-            // Open Graph
-      if (!isSSR) setMeta('og:title', title, 'property');
+      if (!isSSR) setMeta('og:title',       title,       'property');
       if (!isSSR) setMeta('og:description', description, 'property');
-      setMeta('og:image', imageUrl, 'property');
-      setMeta('og:image:alt', imageAlt, 'property');
-      setMeta('og:url', pageUrl, 'property');
-      
+      setMeta('og:image',       imageUrl,    'property');
+      setMeta('og:image:alt',   imageAlt,    'property');
+      setMeta('og:url',         pageUrl,     'property');
+
       // Twitter
-      if (!isSSR) setMeta('twitter:title', title);
+      if (!isSSR) setMeta('twitter:title',       title);
       if (!isSSR) setMeta('twitter:description', description);
-      setMeta('twitter:image', imageUrl);
-      setMeta('twitter:image:alt', imageAlt);
+      setMeta('twitter:image',       imageUrl);
+      setMeta('twitter:image:alt',   imageAlt);
 
       // Schema.org — Product
-      var schema = {
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        'name': ad.title || '',
-        'description': description,
-        'url': pageUrl,
-        'image': imageUrl,
-        'offers': {
-          '@type': 'Offer',
-          'priceCurrency': 'DZD',
-          'availability': 'https://schema.org/InStock'
-        }
-      };
-      if (ad.price) schema.offers.price = ad.price;
-      if (ad.wilaya) schema.offers.areaServed = ad.wilaya;
-      setSchema(schema);
+      if (!isSSR) {
+        var schema = {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          'name': ad.title || '',
+          'description': description,
+          'url': pageUrl,
+          'image': imageUrl,
+          'offers': {
+            '@type': 'Offer',
+            'priceCurrency': 'DZD',
+            'availability': 'https://schema.org/InStock'
+          }
+        };
+        if (ad.price) schema.offers.price = ad.price;
+        if (ad.wilaya) schema.offers.areaServed = ad.wilaya;
+        setSchema(schema);
+      }
     },
 
     /**

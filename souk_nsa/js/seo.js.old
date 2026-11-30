@@ -34,11 +34,13 @@
    * @param {Object} ad — كائن الإعلان من Supabase
    */
   window.SEO = {
-    updateAdMeta: function (ad) {
-      if (!ad) return;
-
-      const title       = (ad.title || '') + ' — ' + SITE_NAME;
-      const description = (ad.description || '').slice(0, 155).replace(/\n/g, ' ');
+    updateAdMeta: function(ad) {
+    if (!ad) return;
+    
+    const title = (ad.title || '') + ' — ' + SITE_NAME;
+    const description = (ad.description || '').slice(0, 155).replace(/\n/g, ' ');
+    
+    const isSSR = !!window.__AD_ID__;
       const imageUrl    = (ad.images && ad.images[0])
         ? ('https://ik.imagekit.io/6injqmphyw/tr:w-1200,h-630,fo-auto/' + ad.images[0])
         : DEFAULT_IMAGE;
@@ -47,10 +49,11 @@
       const imageAlt    = (ad.title || 'إعلان') + ' — سوق نسا';
 
       // Title
-      document.title = title;
-
+            // Title
+      if (!isSSR) document.title = title;
+      
       // Standard meta
-      setMeta('description', description);
+      if (!isSSR) setMeta('description', description);
 
       // Canonical
       setCanonical(pageUrl);
@@ -67,17 +70,18 @@
       });
 
       // Open Graph
-      setMeta('og:title',       title,       'property');
-      setMeta('og:description', description, 'property');
-      setMeta('og:image',       imageUrl,    'property');
-      setMeta('og:image:alt',   imageAlt,    'property');
-      setMeta('og:url',         pageUrl,     'property');
-
+            // Open Graph
+      if (!isSSR) setMeta('og:title', title, 'property');
+      if (!isSSR) setMeta('og:description', description, 'property');
+      setMeta('og:image', imageUrl, 'property');
+      setMeta('og:image:alt', imageAlt, 'property');
+      setMeta('og:url', pageUrl, 'property');
+      
       // Twitter
-      setMeta('twitter:title',       title);
-      setMeta('twitter:description', description);
-      setMeta('twitter:image',       imageUrl);
-      setMeta('twitter:image:alt',   imageAlt);
+      if (!isSSR) setMeta('twitter:title', title);
+      if (!isSSR) setMeta('twitter:description', description);
+      setMeta('twitter:image', imageUrl);
+      setMeta('twitter:image:alt', imageAlt);
 
       // Schema.org — Product
       var schema = {
