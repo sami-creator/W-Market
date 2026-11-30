@@ -70,17 +70,18 @@
       });
 
       // Open Graph
-      setMeta('og:title',       title,       'property');
-      setMeta('og:description', description, 'property');
-      setMeta('og:image',       imageUrl,    'property');
-      setMeta('og:image:alt',   imageAlt,    'property');
-      setMeta('og:url',         pageUrl,     'property');
-
+            // Open Graph
+      if (!isSSR) setMeta('og:title', title, 'property');
+      if (!isSSR) setMeta('og:description', description, 'property');
+      setMeta('og:image', imageUrl, 'property');
+      setMeta('og:image:alt', imageAlt, 'property');
+      setMeta('og:url', pageUrl, 'property');
+      
       // Twitter
-      setMeta('twitter:title',       title);
-      setMeta('twitter:description', description);
-      setMeta('twitter:image',       imageUrl);
-      setMeta('twitter:image:alt',   imageAlt);
+      if (!isSSR) setMeta('twitter:title', title);
+      if (!isSSR) setMeta('twitter:description', description);
+      setMeta('twitter:image', imageUrl);
+      setMeta('twitter:image:alt', imageAlt);
 
       // Schema.org — Product
       var schema = {
