@@ -117,7 +117,7 @@
       selSub.addEventListener('change', () => { tmp.attrs = {}; fillAttrs(); });
       fillSub();
 
-      // الولايات: مصغّرة، مرتبة ومرقمة 1 → 58
+      // الولايات: مصغّرة، مرتبة ومرقمة 1 → 69
       const wBox = checks('w', Geo.sortedWilayas(), tmp.wilaya_ids, o => Geo.wlabel(o), 'multi--compact');
       const dBox = el('div'), cBox = el('div');
       const refreshD = () => {

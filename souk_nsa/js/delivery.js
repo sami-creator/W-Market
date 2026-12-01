@@ -9,7 +9,7 @@
     if (!obj || typeof obj !== 'object') return out;
     Object.entries(obj).forEach(([k, v]) => {
       const id = Number(k), n = Number(v);
-      if (Number.isInteger(id) && id >= 1 && id <= 58 && v !== '' && v !== null && Number.isFinite(n) && n >= 0 && n <= 1000000) out[id] = Math.round(n);
+      if (Number.isInteger(id) && id >= 1 && id <= 69 && v !== '' && v !== null && Number.isFinite(n) && n >= 0 && n <= 1000000) out[id] = Math.round(n);
     });
     return out;
   }

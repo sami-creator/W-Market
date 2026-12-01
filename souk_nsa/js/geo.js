@@ -18,7 +18,7 @@
     daira(id) { return D.find(d => String(d.id) === String(id)); },
     commune(id) { return M.find(m => String(m.id) === String(id)); },
     label(o) { return o ? (o[I18n.lang] || o.ar) : ''; },
-    // الولايات تُعرض دائمًا مرتبة ومرقمة: 1. أدرار ... 58. المنيعة
+    // الولايات تُعرض دائمًا مرتبة ومرقمة: 1. أدرار ... 69. المنيعة
     wlabel(o) { return o ? o.id + '. ' + Geo.label(o) : ''; },
     sortedWilayas() { return W.slice().sort((a, b) => Number(a.id) - Number(b.id)); },
 
