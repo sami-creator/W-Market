@@ -1,6 +1,6 @@
 /*قمت بحذف ad-details من السطر 4*/
 /* sw.js — Service Worker: كاش شامل (HTML + CSS + JS + بيانات) */
-const VERSION = 'souk-v4';
+const VERSION = 'souk-v5';
 const STATIC = [
   '/', 'index.html', 'auth.html','profile.html',
   'edit-profile.html', 'post-ad.html', 'my-ads.html', 'favorites.html',
