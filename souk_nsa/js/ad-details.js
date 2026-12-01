@@ -357,7 +357,7 @@
     const locLine = loc ? el('div', { class: 'ad-loc' }, [lineIcon(ICON.pin), el('span', { text: loc })]) : null;
 
     // العنوان مع زر الترجمة
-    const titleEl = el('h2', { class: 'detail-title', text: ad.title });
+    const titleEl = el('h1', { class: 'detail-title', text: ad.title });
     const descBodyEl = el('p', { class: 'detail-desc is-clamped' });
     descBodyEl.append(boldNumbers(ad.description));
 
