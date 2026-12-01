@@ -1,6 +1,6 @@
 /*قمت بحذف ad-details من السطر 4*/
 /* sw.js — Service Worker: كاش شامل (HTML + CSS + JS + بيانات) */
-const VERSION = 'souk-v6';
+const VERSION = 'souk-v7';
 const STATIC = [
   '/', 'index.html', 'auth.html','profile.html',
   'edit-profile.html', 'post-ad.html', 'my-ads.html', 'favorites.html',
@@ -19,14 +19,14 @@ const STATIC = [
   'js/console-logger.js', 'js/verify.js', 'js/verify-category.js',
   'data/wilayas.json', 'data/dairas.json', 'data/communes.json',
   'data/categories.json', 'data/i18n/ar.json', 'data/i18n/fr.json', 'data/i18n/en.json',
-  'assets/images/favicon.webp', 'assets/images/avatar.svg',
+  'assets/images/favicon.ico', 'assets/images/avatar.svg',
   'assets/images/placeholder.svg', 'assets/images/map-pin.svg'
 ];
 
 /* تثبيت: تخزين الملفات الثابتة */
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(VERSION).then(c => c.addAll(STATIC)).then(() => self.skipWaiting())
+    caches.open(VERSION).then(c => Promise.allSettled(STATIC.map(u => c.add(new Request(u, { cache: 'reload' }))))).then(() => self.skipWaiting())
   );
 });
 
@@ -69,9 +69,9 @@ self.addEventListener('fetch', e => {
       return;
     }
     e.respondWith(
-      caches.match(e.request).then(cached => {
+      caches.match(e.request, { ignoreSearch: true }).then(cached => {
         if (cached) return cached;
-        return fetch(e.request).then(res => {
+        return fetch(e.request, { cache: 'reload' }).then(res => {
           /* تخزين الاستجابات الجديدة (صور الإعلانات وغيرها) */
           if (res && res.status === 200 && res.type !== 'opaque') {
             const clone = res.clone();
