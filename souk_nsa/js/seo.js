@@ -62,7 +62,8 @@
         if (lang === 'x-default' || lang === 'ar') {
           el.href = pageUrl;
         } else {
-          el.href = pageUrl + '&lang=' + lang;
+          el.href = pageUrl;
+          //el.href = pageUrl + '&lang=' + lang;
         }
       });
 
