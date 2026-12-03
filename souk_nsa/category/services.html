@@ -208,7 +208,7 @@
 <script src="../js/logger.js?v=1.1.1" defer></script>
 <script src="../js/pwa.js" defer></script>
 <script>
-  document.addEventListener('app:ready', function () {
+  document.addEventListener('DOMContentLoaded', function () {
     var catId = document.body.getAttribute('data-category');
     if (catId && window.Search) { Search.setFilter({ category_id: catId }); }
   });
