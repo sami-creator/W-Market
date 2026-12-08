@@ -130,7 +130,7 @@ function render() {
         <div class="ctitle">${a.title}</div>
         ${a.img ? `<img class="cimg" src="${a.img}" alt="" loading="lazy" onerror="this.remove()">` : ''}
       </div>
-      ${a.desc ? `<div class="cdesc">${a.desc}</div>` : ''}
+      ${(a.fullText || a.desc) ? `<div class="cdesc">${a.fullText || a.desc}</div>` : ''}
       <div class="cmeta">
         <span class="stag" style="background:${a.color}18;color:${a.color}">${a.source}</span>
         ${a.date  ? `<span class="time">${ago(a.date)}</span>` : ''}
