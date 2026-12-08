@@ -23,7 +23,7 @@ h1{font-size:17px;font-weight:500;display:flex;align-items:center;gap:8px;}
 .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:blink 2s infinite;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 
-.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;flex-wrap:nowrap;}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
 .filters::-webkit-scrollbar{display:none;}
 .fb{flex-shrink:0;padding:4px 12px;border-radius:20px;border:0.5px solid var(--border);
     background:transparent;color:var(--muted);font-size:12px;cursor:pointer;white-space:nowrap;}
@@ -44,23 +44,26 @@ main{max-width:860px;margin:0 auto;padding:1.1rem 1rem;}
 
 .grid{display:grid;gap:10px;}
 
-.card{display:block;text-decoration:none;color:inherit;background:var(--surface);
-      border:0.5px solid var(--border);border-radius:var(--r);padding:.95rem 1.1rem;transition:border-color .15s;}
-.card:hover{border-color:var(--accent);}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:.95rem 1.1rem;}
 
 .ctop{display:flex;gap:12px;align-items:flex-start;margin-bottom:7px;}
-.ctitle{font-size:14px;font-weight:500;line-height:1.45;flex:1;}
+.ctitle{font-size:15px;font-weight:500;line-height:1.45;flex:1;}
 .cimg{width:70px;height:52px;border-radius:8px;object-fit:cover;flex-shrink:0;background:var(--tag);}
-.cdesc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:9px;
-       display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-.cmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+
+/* النص كاملاً بدون clamp */
+.ctext{font-size:13px;color:var(--text);line-height:1.7;margin-bottom:10px;white-space:pre-wrap;word-break:break-word;}
+
+.cmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border);}
 .stag{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;}
 .time{font-size:11px;color:var(--muted);}
 .score{font-size:11px;color:var(--muted);}
+.src-link{font-size:11px;color:var(--accent);text-decoration:none;margin-right:auto;}
+.src-link:hover{text-decoration:underline;}
 
 .empty{text-align:center;padding:3rem;color:var(--muted);font-size:13px;}
 .err{background:#fff1f0;border:0.5px solid #fca5a5;border-radius:8px;padding:10px 14px;
      font-size:12px;color:#b91c1c;margin-bottom:12px;display:none;}
+@media(prefers-color-scheme:dark){.err{background:#2a1515;border-color:#7f1d1d;color:#fca5a5;}}
 </style>
 </head>
 <body>
@@ -120,23 +123,36 @@ function filter(id, btn) {
   render();
 }
 
+function escapeHtml(str) {
+  return (str || '')
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
 function render() {
   const list = active === 'all' ? all : all.filter(a => a.sourceId === active);
   const grid = document.getElementById('grid');
   if (!list.length) { grid.innerHTML = '<div class="empty">No articles.</div>'; return; }
-  grid.innerHTML = list.map(a => `
-    <a class="card" href="${a.link}" target="_blank" rel="noopener">
+
+  grid.innerHTML = list.map(a => {
+    const text = a.fullText || a.desc || '';
+    return `
+    <div class="card">
       <div class="ctop">
-        <div class="ctitle">${a.title}</div>
+        <div class="ctitle">${escapeHtml(a.title)}</div>
         ${a.img ? `<img class="cimg" src="${a.img}" alt="" loading="lazy" onerror="this.remove()">` : ''}
       </div>
-      ${(a.fullText || a.desc) ? `<div class="cdesc">${a.fullText || a.desc}</div>` : ''}
+      ${text ? `<div class="ctext">${escapeHtml(text)}</div>` : '<div class="ctext" style="color:var(--muted);font-style:italic">No content available</div>'}
       <div class="cmeta">
+        <a class="src-link" href="${a.link}" target="_blank" rel="noopener">Source ↗</a>
         <span class="stag" style="background:${a.color}18;color:${a.color}">${a.source}</span>
         ${a.date  ? `<span class="time">${ago(a.date)}</span>` : ''}
         ${a.score ? `<span class="score">↑ ${a.score}</span>` : ''}
       </div>
-    </a>`).join('');
+    </div>`;
+  }).join('');
 }
 
 function updateStats() {
